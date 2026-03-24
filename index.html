@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GSAP Pro ScrollTrigger Example</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/MotionPathPlugin.min.js"></script>
+<style>
+  body { margin:0; font-family:sans-serif; overflow-x:hidden; }
+  section { height:100vh; display:flex; justify-content:center; align-items:center; font-size:2rem; color:#fff; position:relative; }
+  .hero { background:#1a1a2e; }
+  .features { background:#162447; flex-direction:column; gap:20px; }
+  .feature { width:70%; background:#f5f5f5; color:#162447; padding:20px; border-radius:12px; opacity:0; transform:translateY(50px); }
+  .gallery { background:#1f4068; overflow:hidden; white-space:nowrap; position:relative; }
+  .gallery img { height:300px; margin-right:20px; display:inline-block; border-radius:12px; }
+  .cta { background:#e43f5a; display:flex; flex-direction:column; gap:20px; justify-content:center; align-items:center; }
+  .cta button { padding:15px 30px; font-size:1.2rem; border:none; border-radius:8px; cursor:pointer; background:#ffdd59; color:#162447; }
+
+  /* SVG path container */
+  .svg-section { background:#0f0f1a; display:flex; justify-content:center; align-items:center; }
+  svg { width:80%; height:400px; overflow:visible; }
+  circle { fill:#ffdd59; }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <h1>Next-Level GSAP Scroll Experience</h1>
+</section>
+
+<section class="features">
+  <div class="feature">Feature 1: Fast & Smooth</div>
+  <div class="feature">Feature 2: Responsive Design</div>
+  <div class="feature">Feature 3: Easy Integration</div>
+  <div class="feature">Feature 4: Stunning Animations</div>
+</section>
+
+<section class="gallery">
+  <img src="https://via.placeholder.com/400x300?text=1" alt="">
+  <img src="https://via.placeholder.com/400x300?text=2" alt="">
+  <img src="https://via.placeholder.com/400x300?text=3" alt="">
+  <img src="https://via.placeholder.com/400x300?text=4" alt="">
+</section>
+
+<section class="svg-section">
+  <svg viewBox="0 0 800 400">
+    <path id="motionPath" d="M50,350 C150,50 650,50 750,350" stroke="white" stroke-width="2" fill="none"/>
+    <circle r="20" cx="50" cy="350"></circle>
+  </svg>
+</section>
+
+<section class="cta">
+  <h2>Ready to Take Off?</h2>
+  <button>Get Started</button>
+</section>
+
+<script>
+gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
+
+// Staggered features fade-in
+gsap.to(".feature", {
+  y: 0,
+  opacity:1,
+  duration:1,
+  stagger:0.3,
+  ease:"power3.out",
+  scrollTrigger:{
+    trigger:".features",
+    start:"top 80%",
+    end:"bottom 20%",
+    toggleActions:"play none none reverse"
+  }
+});
+
+// Horizontal scrolling gallery
+let galleryWidth = document.querySelector(".gallery").scrollWidth - window.innerWidth;
+gsap.to(".gallery", {
+  x: -galleryWidth,
+  ease: "none",
+  scrollTrigger:{
+    trigger:".gallery",
+    start:"top top",
+    end:"+=" + galleryWidth,
+    scrub:true,
+    pin:true
+  }
+});
+
+// CTA button pop
+gsap.from(".cta button", {
+  scale:0,
+  opacity:0,
+  duration:1,
+  scrollTrigger:{
+    trigger:".cta",
+    start:"top 80%",
+    toggleActions:"play none none reverse"
+  }
+});
+
+// Hero headline subtle movement
+gsap.to(".hero h1", {
+  y:50,
+  opacity:0.5,
+  scrollTrigger:{
+    trigger:".hero",
+    start:"top top",
+    end:"bottom top",
+    scrub:true
+  }
+});
+
+// Animate circle along SVG path
+gsap.to("circle", {
+  motionPath:{
+    path:"#motionPath",
+    align:"#motionPath",
+    autoRotate:true,
+    alignOrigin:[0.5,0.5]
+  },
+  scrollTrigger:{
+    trigger:".svg-section",
+    start:"top 80%",
+    end:"bottom 20%",
+    scrub:true,
+    markers:false
+  }
+});
+</script>
+
+</body>
+</html>
